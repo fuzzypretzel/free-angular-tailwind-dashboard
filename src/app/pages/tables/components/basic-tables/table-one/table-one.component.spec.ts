@@ -1,4 +1,6 @@
 import { TableOneComponent } from './table-one.component';
+// tests for header click sorting (first click asc, second click desc)
+
 import { tableData } from './data';
 
 describe('TableOneComponent sorting', () => {
