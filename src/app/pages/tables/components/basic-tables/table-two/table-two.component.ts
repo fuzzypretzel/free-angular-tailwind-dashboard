@@ -25,6 +25,20 @@ import { ButtonComponent } from '../../../../../shared/components/ui/button/butt
         (statusFilterChange)="onStatusFilterChange($event)"
       />
 
+      <!-- Selected summary -->
+      @if (selectedRows.size > 0) {
+        <div class="px-6 py-3 border-b border-gray-100 flex items-center justify-between bg-gray-50 dark:bg-gray-900">
+          <div class="text-sm text-gray-700 dark:text-gray-300">
+            {{ selectedRows.size }} selected
+          </div>
+          <div>
+            <button app-button variant="ghost" type="button" (click)="clearSelected()">
+              Clear Selected
+            </button>
+          </div>
+        </div>
+      }
+
       <!-- Table Content -->
       <div class="max-w-full overflow-x-auto">
         <div class="min-w-175 2xl:min-w-202">
@@ -211,6 +225,10 @@ export class TableTwoComponent {
     } else {
       this.selectedRows.add(id);
     }
+  }
+
+  clearSelected() {
+    this.selectedRows.clear();
   }
 
   deleteOrder(id: string) {
