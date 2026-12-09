@@ -65,7 +65,7 @@ import { TABLE_IMPORTS } from '../../../../../shared/components/ui/table';
     </div>
   `,
 })
-export class TableOneComponent { // sorting: click headers to sort asc/desc
+export class TableOneComponent { // sorting: click headers to sort asc/desc.
 
   @Input() data: Order[] = tableData;
   @Input() className = '';
