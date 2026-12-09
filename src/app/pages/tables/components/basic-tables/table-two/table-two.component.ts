@@ -26,6 +26,19 @@ import { ButtonComponent } from '../../../../../shared/components/ui/button/butt
       />
 
       <!-- Table Content -->
+
+      <!-- Selection Summary (appears below header, above table) -->
+      @if (selectedCount > 0) {
+        <div class="px-6 py-3 border-t border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900">
+          <div class="flex items-center justify-between">
+            <div class="text-sm font-medium text-gray-700 dark:text-gray-200">{{ selectedCount }} selected</div>
+            <button app-button variant="ghost" type="button" (click)="clearAllSelected()" aria-label="Clear selected">
+              Clear Selected
+            </button>
+          </div>
+        </div>
+      }
+
       <div class="max-w-full overflow-x-auto">
         <div class="min-w-175 2xl:min-w-202">
           <table app-table class="min-w-full">
@@ -192,13 +205,19 @@ export class TableTwoComponent {
     return list.length > 0 && list.every((item) => this.selectedRows.has(item.id));
   }
 
+  get selectedCount(): number {
+    return this.selectedRows.size;
+  }
+
   toggleSelectAll() {
     const list = this.filteredOrders;
+    const next = new Set<string>(this.selectedRows);
     if (this.isAllSelected) {
-      list.forEach((item) => this.selectedRows.delete(item.id));
+      list.forEach((item) => next.delete(item.id));
     } else {
-      list.forEach((item) => this.selectedRows.add(item.id));
+      list.forEach((item) => next.add(item.id));
     }
+    this.selectedRows = next;
   }
 
   isRowSelected(id: string): boolean {
@@ -206,16 +225,22 @@ export class TableTwoComponent {
   }
 
   toggleRowSelect(id: string) {
-    if (this.selectedRows.has(id)) {
-      this.selectedRows.delete(id);
+    const next = new Set<string>(this.selectedRows);
+    if (next.has(id)) {
+      next.delete(id);
     } else {
-      this.selectedRows.add(id);
+      next.add(id);
     }
+    this.selectedRows = next;
   }
 
   deleteOrder(id: string) {
     this.orders = this.orders.filter((o) => o.id !== id);
-    this.selectedRows.delete(id);
+    this.selectedRows = new Set<string>([...this.selectedRows].filter((x) => x !== id));
+  }
+
+  clearAllSelected() {
+    this.selectedRows = new Set<string>();
   }
 
   onSearchChange(query: string) {
